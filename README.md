@@ -1,4 +1,4 @@
-# SUNDAY SOUL · 썬데이 소울
+# SUNDAY SOUL · 선데이 소울
 
 토요일 아침, 연예계 핫이슈와 사건반장급 황당 실화를 엮는 **주말 별책부록**입니다.
 2026-12-21 `marcopark703/global-dispatch`에서 별도 저장소로 분리했습니다.
