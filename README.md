@@ -3,7 +3,7 @@
 토요일 아침, 연예계 핫이슈와 사건반장급 황당 실화를 엮는 **주말 별책부록**입니다.
 2026-12-21 `marcopark703/global-dispatch`에서 별도 저장소로 분리했습니다.
 
-- 라이브: https://marcopark703.github.io/sunday-soul/
+- 라이브: https://soul.novabossa.co.kr/
 - 지면: `index.html` (한 장짜리 정적 페이지, 빌드 없음)
 - 각 호: `issues/YYYY-MM-DD-soul.json`
 - 목차: `issues/index.json` (최신 호가 맨 위)
