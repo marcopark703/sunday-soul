@@ -1,6 +1,23 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-26",
   "issues": [
+    {
+      "id": "2026-12-26-soul",
+      "edition": "sunday-soul",
+      "issueNo": 2,
+      "issueLabel": "제2호",
+      "type": "sunday-soul",
+      "date": "2026-12-26",
+      "dateKo": "2026년 12월 26일 토요일",
+      "dateEn": "DEC 26, 2026",
+      "label": "SUNDAY SOUL 제2호",
+      "lead": "“학생은 커봤자 사회악 될 것” 음료 다시 해달란 손님에 막말 퍼부은 카페 사장",
+      "vocab": [
+        "디저트 3개월 주기",
+        "책빵 · 유물Z",
+        "회크닉 · 야차"
+      ]
+    },
     {
       "id": "2026-12-19-soul",
       "edition": "sunday-soul",
