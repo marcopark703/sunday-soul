@@ -314,13 +314,30 @@
   }
 
   /* full-width editorial card section (video cards, illustrated lists) */
-  .story--cards{
-    padding:clamp(16px,2vw,24px);
+  .story.story--cards{
+    display:block;
+    grid-column:1 / -1;
+    padding:clamp(18px,2.4vw,28px);
     background:linear-gradient(180deg, rgba(243,237,225,.85), rgba(243,237,225,.55));
     border:1px solid var(--rule-soft);
     min-width:0;overflow-wrap:anywhere;
   }
-  .story--cards .video-card{min-width:0}
+  .story.story--cards .video-list{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;
+  }
+  .story.story--cards .video-card{
+    display:flex;flex-direction:column;gap:11px;min-width:0;height:100%;
+    padding:12px;border:1px solid var(--rule-soft);background:rgba(250,247,240,.85);
+  }
+  .story.story--cards .video-info{
+    display:flex;flex-direction:column;flex:1;min-width:0;
+  }
+  .story.story--cards .video-btn{
+    margin-top:auto;align-self:flex-start;
+  }
+  @media (max-width:720px){
+    .story.story--cards .video-list{grid-template-columns:1fr}
+  }
   .info-list{display:grid;gap:12px;margin-top:14px}
   .info-card{
     display:grid;grid-template-columns:150px minmax(0,1fr);gap:13px;align-items:start;
