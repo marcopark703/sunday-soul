@@ -313,6 +313,31 @@
     font-weight:800;
   }
 
+  /* ---------- video card list ---------- */
+  .video-list{display:grid;gap:14px;margin-top:14px}
+  .video-card{
+    display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start;
+    padding:12px;border:1px solid var(--rule-soft);background:rgba(250,247,240,.72);
+  }
+  .video-thumb{
+    display:block;overflow:hidden;border:1px solid var(--rule);background:#181512;
+  }
+  .video-thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .2s}
+  .video-thumb:hover img{transform:scale(1.03)}
+  .video-info{min-width:0}
+  .video-meta{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--accent)}
+  .video-title{margin:0 0 6px;font-size:16px;font-weight:800;line-height:1.35;color:#0C0A09;word-break:keep-all}
+  .video-desc{margin:0 0 5px;font-size:calc(13.5px * var(--body-scale));line-height:1.55;color:#2B2620;word-break:keep-all}
+  .video-review{margin:0 0 9px;font-size:calc(13px * var(--body-scale));line-height:1.5;color:#4B433B;word-break:keep-all}
+  .video-btn{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 11px 5px;
+    background:#C41E1E;color:#FFF8EC;font-size:12.5px;font-weight:800;text-decoration:none;
+  }
+  .video-btn:hover{background:#9E1414}
+  @media (max-width:640px){
+    .video-card{grid-template-columns:1fr;gap:10px}
+  }
+
   /* ---------- daily vocab ---------- */
   .vocab{
     margin-top:clamp(30px,4vw,52px);
@@ -825,9 +850,28 @@
   }
 
   function bodyHTML(art) {
-    return '<div class="body">' + (art.body || []).map(function (p) {
+    var html = '<div class="body">' + (art.body || []).map(function (p) {
       return "<p>" + esc(p) + "</p>";
     }).join("") + "</div>";
+    if (Object.prototype.toString.call(art.videoItems) === "[object Array]" && art.videoItems.length) {
+      html += '<div class="video-list">';
+      art.videoItems.forEach(function (v) {
+        html += '<article class="video-card">';
+        if (v.thumb) {
+          html += '<a class="video-thumb" href="' + esc(v.url || "#") + '" target="_blank" rel="noopener noreferrer">' +
+            '<img src="' + esc(v.thumb) + '" alt="' + esc(v.title || "") + '" loading="lazy" decoding="async"></a>';
+        }
+        html += '<div class="video-info">';
+        if (v.meta) html += '<p class="video-meta">' + esc(v.meta) + '</p>';
+        html += '<h4 class="video-title">' + esc(v.title || "") + '</h4>';
+        if (v.desc) html += '<p class="video-desc">' + esc(v.desc) + '</p>';
+        if (v.review) html += '<p class="video-review"><strong>한줄평</strong> ' + esc(v.review) + '</p>';
+        if (v.url) html += '<a class="video-btn" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 보기 ↗</a>';
+        html += '</div></article>';
+      });
+      html += '</div>';
+    }
+    return html;
   }
 
   // 출처 링크 + 기준 시각 메타 바. sourceUrl(대표)과 sourceLinks(추가)를 모두 링크로 그린다.
