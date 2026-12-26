@@ -313,6 +313,26 @@
     font-weight:800;
   }
 
+  /* full-width editorial card section (video cards, illustrated lists) */
+  .story--cards{
+    padding:clamp(16px,2vw,24px);
+    background:linear-gradient(180deg, rgba(243,237,225,.85), rgba(243,237,225,.55));
+    border:1px solid var(--rule-soft);
+    min-width:0;overflow-wrap:anywhere;
+  }
+  .story--cards .video-card{min-width:0}
+  .info-list{display:grid;gap:12px;margin-top:14px}
+  .info-card{
+    display:grid;grid-template-columns:150px minmax(0,1fr);gap:13px;align-items:start;
+    padding:10px;border:1px solid var(--rule-soft);background:rgba(250,247,240,.72);
+  }
+  .info-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--rule-soft)}
+  .info-card-title{margin:0 0 4px;font-size:15px;font-weight:800;line-height:1.35;color:#0C0A09;word-break:keep-all}
+  .info-card-desc{margin:0;font-size:calc(13.5px * var(--body-scale));line-height:1.55;color:#2B2620;word-break:keep-all}
+  @media (max-width:640px){
+    .info-card{grid-template-columns:1fr;gap:8px}
+  }
+
   /* ---------- video card list ---------- */
   .video-list{display:grid;gap:14px;margin-top:14px}
   .video-card{
@@ -853,6 +873,18 @@
     var html = '<div class="body">' + (art.body || []).map(function (p) {
       return "<p>" + esc(p) + "</p>";
     }).join("") + "</div>";
+    if (Object.prototype.toString.call(art.infoItems) === "[object Array]" && art.infoItems.length) {
+      html += '<div class="info-list">';
+      art.infoItems.forEach(function (it) {
+        html += '<div class="info-card">';
+        if (it.thumb) html += '<img src="' + esc(it.thumb) + '" alt="' + esc(it.title || "") + '" loading="lazy" decoding="async">';
+        html += '<div>';
+        if (it.title) html += '<h4 class="info-card-title">' + esc(it.title) + '</h4>';
+        if (it.desc) html += '<p class="info-card-desc">' + esc(it.desc) + '</p>';
+        html += '</div></div>';
+      });
+      html += '</div>';
+    }
     if (Object.prototype.toString.call(art.videoItems) === "[object Array]" && art.videoItems.length) {
       html += '<div class="video-list">';
       art.videoItems.forEach(function (v) {
@@ -1037,11 +1069,18 @@
       if (isWide) cls.push("wide");
       if (!isWide && i % 2 === 1) cls.push("vr");
       if (hasBottom) cls.push("pb");
-      if (!s.image) cls.push("story--text");
+      var hasCards = !!(s.videoItems && s.videoItems.length);
+      if (hasCards) cls.push("wide", "story--cards");
+      else if (!s.image) cls.push("story--text");
 
       html += '<section class="' + cls.join(" ") + '">';
 
-      if (isWide) {
+      if (hasCards) {
+        html += kickerHTML(s.kicker, pad2(i + 2));
+        html += '<h3 class="story-title">' + esc(s.title) + "</h3>";
+        html += bodyHTML(s);
+        html += sourceHTML(s);
+      } else if (isWide) {
         html += '<div class="wide-fig">' + (figureHTML(s, "") ||
           '<p class="quote" aria-hidden="true">“</p>') + "</div>";
         html += '<div class="wide-text">';
